@@ -1,4 +1,4 @@
-"""Plain wrapper over google-genai to generate images with Nano Banana 2.
+"""Plain wrapper over google-genai to generate images with Nano Banana.
 
 No dependency on google.adk: these functions are testable in isolation and
 reusable from any interface (adk web today, Telegram in Etapa 2).
@@ -20,7 +20,7 @@ _logger = logging.getLogger(__name__)
 
 IMAGES_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "images"
 
-_MODEL_NAME = "gemini-3.1-flash-image"
+_MODEL_NAME = "gemini-nano-banana-2.1"
 
 # Reintentos silenciosos (§7.9) para fallas transitorias reales (rate limit,
 # 5xx). El backoff exponencial lo maneja el propio SDK.
@@ -189,7 +189,7 @@ def _get_client() -> genai.Client:
 
 
 def _call_model(contents, image_config: types.ImageConfig) -> dict:
-    """Calls Nano Banana 2 and saves the resulting image, centralizing retry
+    """Calls Nano Banana and saves the resulting image, centralizing retry
     (§7.9: 1-2 reintentos silenciosos ante fallas transitorias, vía el
     HttpRetryOptions nativo del SDK) and exception handling — un
     ClientError/ServerError, o una falla de red (timeout, conexión rechazada)
@@ -225,7 +225,7 @@ def _call_model(contents, image_config: types.ImageConfig) -> dict:
 
 
 def generate_image(prompt: str, aspect_ratio: str, image_size: str = "1K") -> dict:
-    """Generates an image with Nano Banana 2 (gemini-3.1-flash-image) from a
+    """Generates an image with Nano Banana (gemini-nano-banana-2.1) from a
     prompt and saves it to disk. Returns the image_id and file path.
     """
     return _call_model(
