@@ -17,11 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "agents"))
 
 from dotenv import load_dotenv  # noqa: E402
-from google import genai  # noqa: E402
 from google.adk.runners import Runner  # noqa: E402
 from google.adk.sessions import InMemorySessionService  # noqa: E402
 from google.genai import types  # noqa: E402
 from tu_arte_mi_arte.agent import root_agent  # noqa: E402
+
+from engine.models import JUDGE_MODEL, make_client  # noqa: E402
 
 load_dotenv()
 
@@ -91,7 +92,7 @@ def _image_part(path: str) -> types.Part:
 
 def judge_set(result: dict) -> dict:
     """Asks Gemini (vision) to score a generated set's coherence."""
-    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
+    client = make_client()
     parts = [
         JUDGE_PROMPT,
         "Panel 43L:",
@@ -102,7 +103,7 @@ def judge_set(result: dict) -> dict:
         _image_part(result["50"]["path"]),
     ]
     response = client.models.generate_content(
-        model="gemini-4-hydrogen",
+        model=JUDGE_MODEL,
         contents=parts,  # type: ignore[arg-type]
         config=types.GenerateContentConfig(
             response_mime_type="application/json",

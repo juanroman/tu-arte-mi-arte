@@ -16,23 +16,22 @@ from google import genai
 from google.genai import errors, types
 from PIL import Image
 
+from engine.models import IMAGE_MODEL, make_client, make_http_options
+
 _logger = logging.getLogger(__name__)
 
 IMAGES_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "images"
 
-_MODEL_NAME = "gemini-nano-banana-2.1"
+_MODEL_NAME = IMAGE_MODEL
 
 # Reintentos silenciosos (§7.9) para fallas transitorias reales (rate limit,
 # 5xx). El backoff exponencial lo maneja el propio SDK.
 #
-# api_version se fija en v1beta a propósito: google-genai 3.x cambió el default
-# del Gemini Developer API a v1, y no queremos que nuestro cliente cambie de
-# endpoint en silencio con un bump de SDK (ADK ya fija v1beta para el agente).
-_RETRY_HTTP_OPTIONS = types.HttpOptions(
-    api_version="v1beta",
+# La versión de API (v1) vive en engine.models junto a los IDs de modelo.
+_RETRY_HTTP_OPTIONS = make_http_options(
     retry_options=types.HttpRetryOptions(
         attempts=3, http_status_codes=[429, 500, 502, 503, 504]
-    ),
+    )
 )
 
 # finish_reason que señalan un rechazo real de contenido (política, derechos),
@@ -184,7 +183,7 @@ def _get_client() -> genai.Client:
     """
     global _client
     if _client is None:
-        _client = genai.Client(http_options=_RETRY_HTTP_OPTIONS)
+        _client = make_client(_RETRY_HTTP_OPTIONS.retry_options)
     return _client
 
 
