@@ -667,7 +667,7 @@ _BASE_INSTRUCTION = (
 
 
 root_agent = Agent(
-    model="gemini-flash-latest",
+    model="gemini-4-hydrogen",
     name="root_agent",
     description="Asistente de arte generativo para las Samsung Frame TVs de la casa.",
     instruction=_build_instruction,

@@ -142,7 +142,7 @@ def _image_part(path: str) -> types.Part:
 def judge_framing(subject: str, image_path: str) -> dict:
     client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(
-        model="gemini-flash-latest",
+        model="gemini-4-hydrogen",
         contents=[JUDGE_PROMPT.format(subject=subject), _image_part(image_path)],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
