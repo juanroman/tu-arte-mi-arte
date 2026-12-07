@@ -5,7 +5,7 @@
 
 Direct, by conversation, the AI-generated art shown on three Samsung Frame TVs (two 43" verticals + one 50" horizontal) in a house — over Telegram, no manual exporting or uploading.
 
-Ask for a theme, get a coherent three-piece set generated with [Nano Banana 2](https://ai.google.dev) via the Gemini API, preview it composited over a real photo of the room, refine it conversationally, then confirm to deploy it straight to the TVs' Art Mode.
+Ask for a theme, get a coherent three-piece set generated with [Nano Banana](https://ai.google.dev) via the Gemini API, preview it composited over a real photo of the room, refine it conversationally, then confirm to deploy it straight to the TVs' Art Mode.
 
 Ask instead for a themed gallery spanning several days ("something different every day this week"), and it proposes a sub-theme structure, drafts and previews day by day, estimates how long the full batch will take, then — once you confirm — generates, uploads, and configures native TV rotation for the whole batch in the background, without blocking the chat. It reports back on Telegram when done (or partially done — a 10-day batch that delivers 9 is a success, not a failure), and survives a process restart mid-batch without losing or duplicating work.
 
@@ -24,7 +24,7 @@ Coherence across the three pieces doesn't come from chaining one generated image
 
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/)
-- A Gemini API key with access to `gemini-3.1-flash-image`
+- A Gemini API key with access to `gemini-nano-banana-2.1`
 - A Telegram bot token ([BotFather](https://t.me/BotFather)) — only needed for the Telegram interface, not for the `adk web` dev UI
 - Samsung Frame TVs on the same LAN — only needed for automatic deploy to TVs, not for generation/preview
 
