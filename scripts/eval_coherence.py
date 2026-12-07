@@ -91,7 +91,7 @@ def _image_part(path: str) -> types.Part:
 
 def judge_set(result: dict) -> dict:
     """Asks Gemini (vision) to score a generated set's coherence."""
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
     parts = [
         JUDGE_PROMPT,
         "Panel 43L:",

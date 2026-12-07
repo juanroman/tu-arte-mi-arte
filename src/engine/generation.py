@@ -11,6 +11,7 @@ import uuid
 from pathlib import Path
 
 import httpx
+import httpx2
 from google import genai
 from google.genai import errors, types
 from PIL import Image
@@ -23,10 +24,15 @@ _MODEL_NAME = "gemini-3.1-flash-image"
 
 # Reintentos silenciosos (§7.9) para fallas transitorias reales (rate limit,
 # 5xx). El backoff exponencial lo maneja el propio SDK.
+#
+# api_version se fija en v1beta a propósito: google-genai 3.x cambió el default
+# del Gemini Developer API a v1, y no queremos que nuestro cliente cambie de
+# endpoint en silencio con un bump de SDK (ADK ya fija v1beta para el agente).
 _RETRY_HTTP_OPTIONS = types.HttpOptions(
+    api_version="v1beta",
     retry_options=types.HttpRetryOptions(
         attempts=3, http_status_codes=[429, 500, 502, 503, 504]
-    )
+    ),
 )
 
 # finish_reason que señalan un rechazo real de contenido (política, derechos),
@@ -210,7 +216,9 @@ def _call_model(contents, image_config: types.ImageConfig) -> dict:
             "Fallo al llamar al modelo (tras reintentos): %s", e.message or e
         )
         return {"error": f"Fallo al llamar al modelo: {e.message or e}"}
-    except httpx.RequestError as e:
+    # google-genai 3.x usa httpx2 por defecto (jerarquía de excepciones
+    # separada de httpx); httpx sigue siendo posible vía GOOGLE_GENAI_HTTP_CLIENT.
+    except (httpx.RequestError, httpx2.RequestError) as e:
         _logger.warning("Fallo de red al llamar al modelo (tras reintentos): %s", e)
         return {"error": f"Fallo de red al llamar al modelo: {e}"}
     return _save_response_image(response)

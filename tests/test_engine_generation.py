@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import httpx
+import httpx2
 import pytest
 from google.genai import errors, types
 from PIL import Image
@@ -261,3 +262,29 @@ def test_generate_image_catches_network_timeout_error(monkeypatch):
 
     assert "error" in result
     assert "policy_rejection" not in result
+
+
+@pytest.mark.parametrize(
+    "exception",
+    [
+        httpx2.ConnectError("connection refused"),
+        httpx2.TimeoutException("request timed out"),
+    ],
+)
+def test_generate_image_catches_httpx2_network_errors(monkeypatch, exception):
+    """google-genai 3.x uses httpx2 by default, whose exceptions are NOT
+    subclasses of httpx's — they must be caught too (§7.9 invariant)."""
+    monkeypatch.setattr(
+        generation.genai, "Client", _fake_client_factory(exception=exception)
+    )
+
+    result = generate_image("un tema cualquiera", "1:1")
+
+    assert "error" in result
+    assert "policy_rejection" not in result
+
+
+def test_client_pins_gemini_api_version_v1beta():
+    """genai 3.x defaults to v1; we pin v1beta so a bump of the SDK never
+    silently changes the endpoint used for the image model."""
+    assert generation._RETRY_HTTP_OPTIONS.api_version == "v1beta"

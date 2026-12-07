@@ -98,7 +98,7 @@ def _final_text(events: list) -> str:
 
 
 def judge_concept_pitch(text: str) -> dict:
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(
         model="gemini-flash-latest",
         contents=CONCEPT_PITCH_JUDGE_PROMPT.format(text=text),

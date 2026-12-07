@@ -148,7 +148,7 @@ def _final_text(events: list) -> str:
 
 
 def judge_grouping(theme: str, day_count: int, text: str) -> dict:
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(
         model="gemini-flash-latest",
         contents=GROUPING_JUDGE_PROMPT.format(
@@ -165,7 +165,7 @@ def judge_grouping(theme: str, day_count: int, text: str) -> dict:
 
 
 def judge_correction(original: str, follow_up: str, text: str) -> dict:
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(
         model="gemini-flash-latest",
         contents=CORRECTION_JUDGE_PROMPT.format(

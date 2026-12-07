@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "google-adk[db]~=2.3",
+    "google-adk[db]~=2.16",
     "aiosqlite>=0.22.1",
     "greenlet>=3.1.1",
     "pillow>=13.0.0",
@@ -52,8 +52,3 @@ python_version = "3.12"
 warn_unused_configs = true
 ignore_missing_imports = true
 explicit_package_bases = true
-
-[tool.uv]
-# google-adk caps opentelemetry-* at <=1.44 (latest adk 2.13), but CVE-2026-114603
-# (unbounded tracestate parsing) is only fixed in 1.45.1. Drop once adk lifts the cap.
-override-dependencies = ["opentelemetry-api>=1.45.1", "opentelemetry-sdk>=1.45.1"]
