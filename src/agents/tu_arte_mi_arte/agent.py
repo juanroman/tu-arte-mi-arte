@@ -3,6 +3,7 @@ from pathlib import Path
 
 from google.adk.agents.llm_agent import Agent
 from google.adk.agents.readonly_context import ReadonlyContext
+from google.adk.models.google_llm import Gemini
 from google.adk.skills import load_skill_from_dir
 from google.adk.tools.skill_toolset import SkillToolset
 
@@ -15,6 +16,7 @@ from engine.generation import edit_image as edit_image_ai
 from engine.generation import generate_final_high_res as generate_final_high_res_ai
 from engine.generation import generate_image as generate_image_ai
 from engine.house_clock import describe_now, load_house_clock_config
+from engine.models import AGENT_MODEL, GEMINI_API_VERSION
 from engine.preview import compose_preview as compose_preview_ai
 from engine.split import load_split_config
 from engine.split import split_wide_image as split_wide_image_ai
@@ -667,7 +669,7 @@ _BASE_INSTRUCTION = (
 
 
 root_agent = Agent(
-    model="gemini-4-hydrogen",
+    model=Gemini(model=AGENT_MODEL, api_version=GEMINI_API_VERSION),
     name="root_agent",
     description="Asistente de arte generativo para las Samsung Frame TVs de la casa.",
     instruction=_build_instruction,

@@ -22,11 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "agents"))
 
 from dotenv import load_dotenv  # noqa: E402
-from google import genai  # noqa: E402
 from google.adk.runners import Runner  # noqa: E402
 from google.adk.sessions import InMemorySessionService  # noqa: E402
 from google.genai import types  # noqa: E402
 from tu_arte_mi_arte.agent import root_agent  # noqa: E402
+
+from engine.models import JUDGE_MODEL, make_client  # noqa: E402
 
 load_dotenv()
 
@@ -98,9 +99,9 @@ def _final_text(events: list) -> str:
 
 
 def judge_concept_pitch(text: str) -> dict:
-    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
+    client = make_client()
     response = client.models.generate_content(
-        model="gemini-4-hydrogen",
+        model=JUDGE_MODEL,
         contents=CONCEPT_PITCH_JUDGE_PROMPT.format(text=text),
         config=types.GenerateContentConfig(
             response_mime_type="application/json",

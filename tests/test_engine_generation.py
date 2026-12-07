@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from engine import generation
 from engine.generation import edit_image, generate_final_high_res, generate_image
+from engine.models import GEMINI_API_VERSION, IMAGE_MODEL
 
 JPEG_MAGIC_NUMBER = b"\xff\xd8"
 
@@ -284,7 +285,8 @@ def test_generate_image_catches_httpx2_network_errors(monkeypatch, exception):
     assert "policy_rejection" not in result
 
 
-def test_client_pins_gemini_api_version_v1beta():
-    """genai 3.x defaults to v1; we pin v1beta so a bump of the SDK never
-    silently changes the endpoint used for the image model."""
-    assert generation._RETRY_HTTP_OPTIONS.api_version == "v1beta"
+def test_client_pins_gemini_api_version():
+    """genai 3.x defaults to v1; we pin it explicitly (engine.models) so a bump
+    of the SDK never silently changes the endpoint used for the image model."""
+    assert generation._RETRY_HTTP_OPTIONS.api_version == GEMINI_API_VERSION
+    assert generation._MODEL_NAME == IMAGE_MODEL

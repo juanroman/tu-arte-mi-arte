@@ -30,11 +30,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dotenv import load_dotenv  # noqa: E402
 from eval_coherence import run_agent_for_theme  # noqa: E402
-from google import genai  # noqa: E402
 from google.genai import types  # noqa: E402
 
 from engine.art_direction import build_prompt, load_art_direction  # noqa: E402
 from engine.generation import generate_image  # noqa: E402
+from engine.models import JUDGE_MODEL, make_client  # noqa: E402
 
 load_dotenv()
 
@@ -140,9 +140,9 @@ def _image_part(path: str) -> types.Part:
 
 
 def judge_framing(subject: str, image_path: str) -> dict:
-    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
+    client = make_client()
     response = client.models.generate_content(
-        model="gemini-4-hydrogen",
+        model=JUDGE_MODEL,
         contents=[JUDGE_PROMPT.format(subject=subject), _image_part(image_path)],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
