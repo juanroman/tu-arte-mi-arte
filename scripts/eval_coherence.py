@@ -102,7 +102,7 @@ def judge_set(result: dict) -> dict:
         _image_part(result["50"]["path"]),
     ]
     response = client.models.generate_content(
-        model="gemini-flash-latest",
+        model="gemini-4-hydrogen",
         contents=parts,  # type: ignore[arg-type]
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
