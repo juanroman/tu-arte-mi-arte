@@ -121,7 +121,7 @@ def _final_text(events: list) -> str:
 
 
 def judge_day_diversity(theme: str, text: str) -> dict:
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
     response = client.models.generate_content(
         model="gemini-flash-latest",
         contents=DAY_DIVERSITY_JUDGE_PROMPT.format(theme=theme, text=text),
