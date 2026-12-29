@@ -38,7 +38,11 @@ jobs:
         run: uv run mypy src
 
       - name: Security audit (pip-audit)
-        run: uv run pip-audit
+        # CVE-2026-137940 (Pillow <= 13.0.0, ImageMath INT32_MIN / -1 crash): the
+        # fix is merged upstream (python-pillow/Pillow#10641) but not yet
+        # released, and we never call ImageMath. Remove this ignore once a
+        # Pillow release > 13.0.0 (expected 13.1.0) is available.
+        run: uv run pip-audit --ignore-vuln CVE-2026-137940
 
       - name: Tests
         run: uv run pytest
